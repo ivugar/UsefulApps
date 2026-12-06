@@ -6,7 +6,7 @@
 
 Автор: ivugar — https://github.com/ivugar, ivugar@gmail.com
 
-**Скачать APK:** https://github.com/ivugar/UsefulScripts/releases/download/autoclicker-latest/autoclicker.apk
+**Скачать APK:** https://github.com/ivugar/UsefulApps/releases/download/autoclicker-latest/autoclicker.apk
 
 Проверено: устанавливается и работает на телефоне Xiaomi (HyperOS).
 
