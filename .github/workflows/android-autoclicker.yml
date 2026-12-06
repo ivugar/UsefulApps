@@ -29,16 +29,31 @@ jobs:
         with:
           gradle-version: '8.14.3'
 
-      - name: Create signing key
+      # The permanent key lives encrypted in signing/autoclicker.jks.enc; the SIGNING_PASSWORD
+      # secret decrypts it, so every build has the same signature and installs over the last one.
+      # Without the secret a throwaway key is generated (such a build cannot update an installed app).
+      - name: Prepare signing key
+        env:
+          STORED_PASSWORD: ${{ secrets.SIGNING_PASSWORD }}
         run: |
-          echo "SIGNING_PASSWORD=$(openssl rand -hex 16)" >> "$GITHUB_ENV"
-          echo "SIGNING_STORE=$RUNNER_TEMP/autoclicker.jks" >> "$GITHUB_ENV"
+          STORE="$RUNNER_TEMP/autoclicker.jks"
+          if [ -n "$STORED_PASSWORD" ]; then
+            P="$STORED_PASSWORD" openssl enc -d -aes-256-cbc -pbkdf2 -iter 200000 \
+              -in signing/autoclicker.jks.enc -out "$STORE" -pass env:P
+            PASSWORD="$STORED_PASSWORD"
+          else
+            echo "::warning::SIGNING_PASSWORD secret is not set; signing with a throwaway key"
+            PASSWORD=$(openssl rand -hex 16)
+            keytool -genkeypair -keystore "$STORE" -storepass "$PASSWORD" \
+              -keypass "$PASSWORD" -alias autoclicker -keyalg RSA -keysize 2048 \
+              -validity 10000 -dname "CN=AutoClicker"
+          fi
+          echo "::add-mask::$PASSWORD"
+          echo "SIGNING_PASSWORD=$PASSWORD" >> "$GITHUB_ENV"
+          echo "SIGNING_STORE=$STORE" >> "$GITHUB_ENV"
 
       - name: Build release APK
         run: |
-          keytool -genkeypair -keystore "$SIGNING_STORE" -storepass "$SIGNING_PASSWORD" \
-            -keypass "$SIGNING_PASSWORD" -alias autoclicker -keyalg RSA -keysize 2048 \
-            -validity 10000 -dname "CN=AutoClicker"
           gradle --no-daemon assembleRelease
           cp app/build/outputs/apk/release/app-release.apk autoclicker.apk
 

@@ -38,8 +38,8 @@ touching `AndroidAutoClicker/` and published to the `autoclicker-latest` Release
 (the file is overwritten). It can also be run by hand: Actions → Build AutoClicker APK → Run workflow.
 
 A **release** build is produced: the debug APK did not install on Xiaomi ("App not installed").
-The signing key is generated anew on every build and never enters the repository, so a new version
-cannot be installed over the old one — uninstall the old one first. To update without uninstalling,
-put a permanent keystore into the repository secrets and use it in the workflow instead of `keytool -genkeypair`.
+The permanent signing key is stored encrypted in `signing/autoclicker.jks.enc` (AES-256, PBKDF2);
+the `SIGNING_PASSWORD` repository secret decrypts it, so each new version installs over the previous one.
+Without that secret the workflow signs with a throwaway key, and such a build cannot update an installed app.
 
 Bump `versionCode`/`versionName` in `app/build.gradle` on changes.
