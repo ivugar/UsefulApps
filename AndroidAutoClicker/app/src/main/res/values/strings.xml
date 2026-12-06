@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">Автокликер</string>
-    <string name="service_desc">Нажимает в точке, отмеченной прицелом, с заданным интервалом. Ничего не читает и не отправляет.</string>
-    <string name="author">Автор: ivugar (ivugar@gmail.com)</string>
+    <string name="app_name">AutoClicker</string>
+    <string name="service_desc">Taps at the point marked by the target at the interval you set. Reads and sends nothing.</string>
+    <string name="author">Author: ivugar (ivugar@gmail.com)</string>
 </resources>

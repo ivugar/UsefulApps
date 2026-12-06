@@ -1,42 +1,45 @@
-# Автокликер для Android
+# AutoClicker for Android
 
-Простой автокликер: красный прицел на экране и плавающая панель
-(▶/■ — старт/стоп, ✥ — перетащить панель, ⚙ — настройки, ✕ — скрыть).
-Нажимает в центре прицела с заданным интервалом; можно ограничить число кликов.
+A simple autoclicker: a red target on the screen and a floating panel
+(▶/■ — start/stop, ✥ — drag the panel, ⚙ — settings, ✕ — hide).
+Taps at the center of the target at the interval you set; the number of clicks can be limited.
 
-Автор: ivugar — https://github.com/ivugar, ivugar@gmail.com
+Author: ivugar — https://github.com/ivugar, ivugar@gmail.com
 
-**Скачать APK:** https://github.com/ivugar/UsefulApps/releases/download/autoclicker-latest/autoclicker.apk
+**Download APK:** https://github.com/ivugar/UsefulApps/releases/download/autoclicker-latest/autoclicker.apk
 
-Проверено: устанавливается и работает на телефоне Xiaomi (HyperOS).
+Tested: installs and works on a Xiaomi phone (HyperOS).
 
-## Установка
+## Installation
 
-1. Скачать `autoclicker.apk` на телефон и установить (разрешить установку из неизвестных источников).
-2. Открыть «Автокликер» → «Включить в Спец. возможностях» → включить «Автокликер».
-3. Если на Android 13+ переключатель серый: Настройки → Приложения → Автокликер → ⋮ →
-   «Разрешить доступ к настройкам ограниченного доступа», затем повторить шаг 2.
+1. Download `autoclicker.apk` to the phone and install it (allow installs from unknown sources).
+2. Open "AutoClicker" → "Enable in Accessibility settings" → turn on "AutoClicker".
+3. If the switch is greyed out on Android 13+: Settings → Apps → AutoClicker → ⋮ →
+   "Allow restricted settings", then repeat step 2.
 
-## Как устроено
+If Google Play Protect blocks the install ("App blocked to protect your device"), turn off
+Play Store → profile → Play Protect → ⚙ → "Scan apps with Play Protect", install, then turn it back on.
 
-- `app/src/main/java/com/ibrahimli/autoclicker/ClickService.java` — сервис спец. возможностей:
-  рисует прицел и панель (`TYPE_ACCESSIBILITY_OVERLAY`, отдельного разрешения на оверлей не нужно)
-  и нажимает через `dispatchGesture`. Пока идут клики, прицел становится «прозрачным» для касаний.
-- `app/src/main/java/com/ibrahimli/autoclicker/MainActivity.java` — экран настроек
-  (интервал в мс, минимум 20; число кликов, 0 — бесконечно), хранится в `SharedPreferences`.
-  Шапка своя, отступы берутся из `WindowInsets`: на Android 15 окно рисуется под системными панелями.
-- Java, без AndroidX, minSdk 24, targetSdk 35, AGP 8.7.3, Gradle 8.14.3 (без wrapper —
-  Gradle ставит workflow).
+## How it works
 
-## Сборка
+- `app/src/main/java/com/ibrahimli/autoclicker/ClickService.java` — the accessibility service:
+  draws the target and the panel (`TYPE_ACCESSIBILITY_OVERLAY`, no separate overlay permission needed)
+  and taps via `dispatchGesture`. While clicking, the target becomes "transparent" to touches.
+- `app/src/main/java/com/ibrahimli/autoclicker/MainActivity.java` — the settings screen
+  (interval in ms, minimum 20; number of clicks, 0 — unlimited), stored in `SharedPreferences`.
+  It has its own header and takes its padding from `WindowInsets`: on Android 15 the window draws under the system bars.
+- Java, no AndroidX, minSdk 24, targetSdk 35, AGP 8.7.3, Gradle 8.14.3 (no wrapper —
+  the workflow installs Gradle).
 
-APK собирается в GitHub Actions (`.github/workflows/android-autoclicker.yml`) при каждом push,
-затрагивающем `AndroidAutoClicker/`, и выкладывается в Release `autoclicker-latest`
-(файл перезаписывается). Можно запустить и вручную: Actions → Build AutoClicker APK → Run workflow.
+## Build
 
-Собирается **release**-сборка: debug-APK на Xiaomi не устанавливался («App not installed»).
-Ключ подписи создаётся заново при каждой сборке и в репозиторий не попадает, поэтому новую версию
-нельзя поставить поверх старой — сначала удалить старую. Чтобы обновлять без удаления, нужно
-положить постоянный keystore в секреты репозитория и брать его в workflow вместо `keytool -genkeypair`.
+The APK is built in GitHub Actions (`.github/workflows/android-autoclicker.yml`) on every push
+touching `AndroidAutoClicker/` and published to the `autoclicker-latest` Release
+(the file is overwritten). It can also be run by hand: Actions → Build AutoClicker APK → Run workflow.
 
-При изменениях увеличивать `versionCode`/`versionName` в `app/build.gradle`.
+A **release** build is produced: the debug APK did not install on Xiaomi ("App not installed").
+The signing key is generated anew on every build and never enters the repository, so a new version
+cannot be installed over the old one — uninstall the old one first. To update without uninstalling,
+put a permanent keystore into the repository secrets and use it in the workflow instead of `keytool -genkeypair`.
+
+Bump `versionCode`/`versionName` in `app/build.gradle` on changes.

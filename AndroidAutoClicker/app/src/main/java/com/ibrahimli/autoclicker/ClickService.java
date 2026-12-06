@@ -22,7 +22,7 @@ import android.widget.Button;
 import android.widget.LinearLayout;
 import android.widget.TextView;
 
-/** Сервис спец. возможностей: плавающая панель + прицел, клики через dispatchGesture. */
+/** Accessibility service: floating panel + target, clicks via dispatchGesture. */
 public class ClickService extends AccessibilityService {
 
     static ClickService instance;
@@ -83,7 +83,7 @@ public class ClickService extends AccessibilityService {
         if (panel != null) return;
         int dp = (int) getResources().getDisplayMetrics().density;
 
-        // Прицел
+        // Target
         target = new TargetView(this);
         int size = 64 * dp;
         targetLp = baseParams(size, size);
@@ -92,7 +92,7 @@ public class ClickService extends AccessibilityService {
         target.setOnTouchListener(new DragListener(target, targetLp));
         wm.addView(target, targetLp);
 
-        // Панель управления
+        // Control panel
         panel = new LinearLayout(this);
         panel.setOrientation(LinearLayout.VERTICAL);
         panel.setGravity(Gravity.CENTER_HORIZONTAL);
@@ -168,7 +168,7 @@ public class ClickService extends AccessibilityService {
         done = 0;
         running = true;
         playBtn.setText("■");
-        // Прицел не должен ловить наши же нажатия
+        // The target must not catch our own taps
         targetLp.flags |= WindowManager.LayoutParams.FLAG_NOT_TOUCHABLE;
         wm.updateViewLayout(target, targetLp);
         target.setAlpha(0.5f);
@@ -220,7 +220,7 @@ public class ClickService extends AccessibilityService {
         return b;
     }
 
-    /** Перетаскивание окна оверлея пальцем. */
+    /** Drags an overlay window with a finger. */
     private class DragListener implements View.OnTouchListener {
         private final View view;
         private final WindowManager.LayoutParams lp;
@@ -251,7 +251,7 @@ public class ClickService extends AccessibilityService {
         }
     }
 
-    /** Круглый прицел, центр которого — точка клика. */
+    /** Round target whose center is the click point. */
     private static class TargetView extends View {
         private final Paint fill = new Paint(Paint.ANTI_ALIAS_FLAG);
         private final Paint stroke = new Paint(Paint.ANTI_ALIAS_FLAG);

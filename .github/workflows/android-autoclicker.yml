@@ -58,6 +58,6 @@ jobs:
         with:
           tag_name: autoclicker-latest
           name: AutoClicker APK
-          body: Последняя сборка автокликера. Скачайте autoclicker.apk на телефон и установите.
+          body: Latest AutoClicker build. Download autoclicker.apk to your phone and install it.
           files: AndroidAutoClicker/autoclicker.apk
           make_latest: true

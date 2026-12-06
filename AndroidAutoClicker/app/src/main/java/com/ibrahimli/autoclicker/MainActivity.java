@@ -16,7 +16,7 @@ import android.widget.ScrollView;
 import android.widget.TextView;
 import android.widget.Toast;
 
-/** Экран настроек: интервал, число кликов, включение сервиса. */
+/** Settings screen: interval, click count, enabling the service. */
 public class MainActivity extends Activity {
 
     static final String PREFS = "cfg";
@@ -34,8 +34,8 @@ public class MainActivity extends Activity {
         int pad = (int) (16 * getResources().getDisplayMetrics().density);
         SharedPreferences prefs = getSharedPreferences(PREFS, MODE_PRIVATE);
 
-        // Своя шапка вместо ActionBar: на Android 15 окно рисуется под системными панелями,
-        // поэтому отступы берём из WindowInsets.
+        // Own header instead of the ActionBar: on Android 15 the window draws under the system bars,
+        // so the padding comes from WindowInsets.
         LinearLayout screen = new LinearLayout(this);
         screen.setOrientation(LinearLayout.VERTICAL);
 
@@ -78,27 +78,27 @@ public class MainActivity extends Activity {
         status.setPadding(0, 0, 0, pad);
         root.addView(status);
 
-        root.addView(label("Интервал между кликами, мс (мин. " + MIN_INTERVAL + "):"));
+        root.addView(label("Interval between clicks, ms (min. " + MIN_INTERVAL + "):"));
         intervalEdit = number(prefs.getInt(KEY_INTERVAL, 500));
         root.addView(intervalEdit);
 
-        root.addView(label("Сколько кликов сделать (0 = бесконечно):"));
+        root.addView(label("Number of clicks (0 = unlimited):"));
         limitEdit = number(prefs.getInt(KEY_LIMIT, 0));
         root.addView(limitEdit);
 
         Button save = new Button(this);
-        save.setText("Сохранить");
+        save.setText("Save");
         save.setOnClickListener(v -> save());
         root.addView(save);
 
         Button access = new Button(this);
-        access.setText("Включить в «Спец. возможностях»");
+        access.setText("Enable in Accessibility settings");
         access.setOnClickListener(v ->
                 startActivity(new Intent(Settings.ACTION_ACCESSIBILITY_SETTINGS)));
         root.addView(access);
 
         overlayBtn = new Button(this);
-        overlayBtn.setText("Показать панель");
+        overlayBtn.setText("Show panel");
         overlayBtn.setOnClickListener(v -> {
             save();
             if (ClickService.instance != null) {
@@ -108,12 +108,12 @@ public class MainActivity extends Activity {
         });
         root.addView(overlayBtn);
 
-        TextView help = label("\nКак пользоваться:\n"
-                + "1. Включите «Автокликер» в Спец. возможностях.\n"
-                + "2. Перетащите красный прицел туда, где нужно нажимать.\n"
-                + "3. Нажмите ▶ на панели. ■ — стоп, ✥ — перетащить панель, ✕ — скрыть.\n\n"
-                + "Если на Android 13+ переключатель серый: Настройки → Приложения → "
-                + "Автокликер → ⋮ → «Разрешить доступ к настройкам ограниченного доступа».");
+        TextView help = label("\nHow to use:\n"
+                + "1. Turn on \"AutoClicker\" in Accessibility settings.\n"
+                + "2. Drag the red target to where you want to tap.\n"
+                + "3. Press ▶ on the panel. ■ stops, ✥ drags the panel, ⚙ opens settings, ✕ hides it.\n\n"
+                + "If the switch is greyed out on Android 13+: Settings → Apps → "
+                + "AutoClicker → ⋮ → \"Allow restricted settings\".");
         root.addView(help);
 
         root.addView(label("\n" + getString(R.string.author)));
@@ -125,7 +125,7 @@ public class MainActivity extends Activity {
     protected void onResume() {
         super.onResume();
         boolean on = ClickService.instance != null;
-        status.setText(on ? "Сервис включён ✔" : "Сервис выключен — включите его в Спец. возможностях");
+        status.setText(on ? "Service is on ✔" : "Service is off — turn it on in Accessibility settings");
         overlayBtn.setEnabled(on);
     }
 
@@ -140,7 +140,7 @@ public class MainActivity extends Activity {
                 .putInt(KEY_INTERVAL, interval)
                 .putInt(KEY_LIMIT, limit)
                 .apply();
-        Toast.makeText(this, "Сохранено", Toast.LENGTH_SHORT).show();
+        Toast.makeText(this, "Saved", Toast.LENGTH_SHORT).show();
     }
 
     private int parse(EditText e, int def) {
