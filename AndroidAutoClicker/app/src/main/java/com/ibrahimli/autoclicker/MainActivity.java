@@ -116,6 +116,8 @@ public class MainActivity extends Activity {
                 + "Автокликер → ⋮ → «Разрешить доступ к настройкам ограниченного доступа».");
         root.addView(help);
 
+        root.addView(label("\n" + getString(R.string.author)));
+
         setContentView(screen);
     }
 

@@ -4,6 +4,8 @@
 (▶/■ — старт/стоп, ✥ — перетащить панель, ⚙ — настройки, ✕ — скрыть).
 Нажимает в центре прицела с заданным интервалом; можно ограничить число кликов.
 
+Автор: ivugar (https://github.com/ivugar)
+
 **Скачать APK:** https://github.com/ivugar/UsefulScripts/releases/download/autoclicker-latest/autoclicker.apk
 
 Проверено: устанавливается и работает на телефоне Xiaomi (HyperOS).
