@@ -3,11 +3,11 @@ plugins {
 }
 
 android {
-    namespace 'com.ivugar.autoclicker'
+    namespace 'com.ibrahimli.autoclicker'
     compileSdk 35
 
     defaultConfig {
-        applicationId 'com.ivugar.autoclicker'
+        applicationId 'com.ibrahimli.autoclicker'
         minSdk 24
         targetSdk 35
         versionCode 3

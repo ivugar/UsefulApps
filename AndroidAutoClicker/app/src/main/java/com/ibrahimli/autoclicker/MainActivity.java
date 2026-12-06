@@ -1,4 +1,4 @@
-package com.ivugar.autoclicker;
+package com.ibrahimli.autoclicker;
 
 import android.app.Activity;
 import android.content.Intent;

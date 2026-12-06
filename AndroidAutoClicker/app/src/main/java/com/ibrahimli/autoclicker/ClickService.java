@@ -1,4 +1,4 @@
-package com.ivugar.autoclicker;
+package com.ibrahimli.autoclicker;
 
 import android.accessibilityservice.AccessibilityService;
 import android.accessibilityservice.GestureDescription;
