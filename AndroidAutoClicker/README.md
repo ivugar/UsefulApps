@@ -4,7 +4,7 @@
 (▶/■ — старт/стоп, ✥ — перетащить панель, ⚙ — настройки, ✕ — скрыть).
 Нажимает в центре прицела с заданным интервалом; можно ограничить число кликов.
 
-Автор: ivugar (https://github.com/ivugar)
+Автор: ivugar — https://github.com/ivugar, ivugar@gmail.com
 
 **Скачать APK:** https://github.com/ivugar/UsefulScripts/releases/download/autoclicker-latest/autoclicker.apk
 
